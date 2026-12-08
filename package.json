@@ -1,0 +1,191 @@
+{
+  "name": "garudietime",
+  "displayName": "GarudieTime",
+  "publisher": "garudahacks",
+  "version": "0.1.0",
+  "description": "Coding time tracking for Garuda Hacks",
+  "author": {
+    "name": "Garuda Hacks"
+  },
+  "license": "BSD-3-Clause",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/feblcsack/garudietime-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/feblcsack/garudietime-vscode/issues"
+  },
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#221139",
+    "theme": "dark"
+  },
+  "categories": [
+    "Visualization",
+    "Education"
+  ],
+  "keywords": [
+    "time tracking",
+    "coding time",
+    "hackathon",
+    "garuda hacks",
+    "wakatime"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onUri"
+  ],
+  "engines": {
+    "vscode": "^1.89.0"
+  },
+  "main": "./dist/extension",
+  "scripts": {
+    "vscode:prepublish": "webpack --mode production",
+    "compile": "webpack --mode none",
+    "test": "tsc -p tsconfig.json && node --test test/connect.test.js",
+    "package": "vsce package"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "garudietime.login",
+        "title": "GarudieTime: Connect"
+      },
+      {
+        "command": "garudietime.apikey",
+        "title": "GarudieTime: Api Key"
+      },
+      {
+        "command": "garudietime.apiurl",
+        "title": "GarudieTime: Api Url"
+      },
+      {
+        "command": "garudietime.proxy",
+        "title": "GarudieTime: Proxy"
+      },
+      {
+        "command": "garudietime.debug",
+        "title": "GarudieTime: Debug"
+      },
+      {
+        "command": "garudietime.disable",
+        "title": "GarudieTime: Disable/Enable Extension"
+      },
+      {
+        "command": "garudietime.toggle_unknown_project_alerts",
+        "title": "GarudieTime: Toggle Unknown Project Alerts"
+      },
+      {
+        "command": "garudietime.status_bar_enabled",
+        "title": "GarudieTime: Status Bar Enabled"
+      },
+      {
+        "command": "garudietime.status_bar_coding_activity",
+        "title": "GarudieTime: Status Bar Coding Activity"
+      },
+      {
+        "command": "garudietime.dashboard",
+        "title": "GarudieTime: Open Dashboard"
+      },
+      {
+        "command": "garudietime.config_file",
+        "title": "GarudieTime: Open Config File..."
+      },
+      {
+        "command": "garudietime.log_file",
+        "title": "GarudieTime: Open Log File..."
+      },
+      {
+        "command": "garudietime.ai_transcript_sync",
+        "title": "GarudieTime: AI Transcript Sync"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "garudietime.ai_transcript_sync",
+          "when": "!isWeb"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "GarudieTime",
+      "properties": {
+        "garudietime.apiKey": {
+          "type": "string",
+          "description": "Defaults to value from ~/.wakatime.cfg, unless running in browser.",
+          "scope": "application"
+        },
+        "garudietime.apiUrl": {
+          "type": "string",
+          "description": "Your GarudieTime server. Defaults to api_url in ~/.wakatime.cfg.",
+          "scope": "application"
+        },
+        "garudietime.align": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right"
+          ],
+          "default": "left",
+          "description": "Defines the alignment of the status bar item, requires restart of VS Code"
+        },
+        "garudietime.unknownProjectPrompt.status": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether to show prompts for unknown projects or not",
+          "scope": "application"
+        },
+        "garudietime.unknownProjectPrompt.dismissedProjects": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "description": "List of projects for which the user has dismissed the unknown project prompt",
+          "scope": "application"
+        },
+        "garudietime.alignPriority": {
+          "type": "number",
+          "default": 1,
+          "description": "Defines priority of the status bar item. Higher values mean the item should be shown more to the left, requires restart of VS Code"
+        },
+        "garudietime.aiTranscriptSync.enabled": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Let hackatime-cli read the local transcripts of AI coding tools (Claude Code, Codex, Cursor, Amp and others) and send the AI activity it finds to GarudieTime. Off by default: while off, the extension tells hackatime-cli to skip transcripts, even if `sync_ai_disabled` is unset in `~/.wakatime.cfg`.",
+          "scope": "application"
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/vscode": "^1.89.0",
+    "@types/which": "^3.0.4",
+    "@vscode/vsce": "4.1.0",
+    "ovsx": "1.4.0",
+    "adm-zip": "0.6.1",
+    "https-proxy-agent": "^7.0.6",
+    "original-fs": "^1.2.0",
+    "prettier": "3.10.1",
+    "ts-loader": "^9.6.2",
+    "tslib": "^2.9.1",
+    "typescript": "^6.0.3",
+    "webpack": "^5.112.2",
+    "webpack-cli": "^7.3.1",
+    "which": "^5.0.0"
+  },
+  "dependencies": {
+    "vsls": "^1.0.4753"
+  },
+  "overrides": {
+    "serialize-javascript": "^7.1.4",
+    "diff": "^8.0.3",
+    "glob@>=9.0.0 <14.0.2": "^14.0.6",
+    "minimatch@>=7.0.0 <11.0.1": "^11.0.1"
+  }
+}

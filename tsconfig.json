@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "module": "node16",
+    "target": "es6",
+    "outDir": "out",
+    "moduleResolution": "node16",
+    "lib": [        
+      "es2018",
+      "DOM",
+    ],
+    "sourceMap": true,
+    "rootDir": ".",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "strict": true,
+    "importHelpers": true,
+    "removeComments": true,
+    "noImplicitAny": false,
+    "strictPropertyInitialization": false,
+  },
+  "include": [
+    "src/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "test",
+    ".vscode-test"
+  ]
+}
